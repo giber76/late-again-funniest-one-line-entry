@@ -30,6 +30,12 @@ function main(): void {
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("excuse must be a single line");
   }
+  if (!/[.!?]$/.test(line)) {
+    throw new Error("excuse must end with sentence-ending punctuation");
+  }
+  if (/\s{2,}/.test(line)) {
+    throw new Error("excuse must not contain consecutive whitespace");
+  }
 
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
